@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Square Enix Members</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-white overflow-hidden">
+
+    <div class="login-bg position-absolute top-0 start-0 w-100 h-100 z-0"></div>
+
+    <div class="login-signup-wrap d-flex flex-column vh-100 position-relative z-1">
+        
+        <header class="p-4 d-flex justify-content-between align-items-center w-100 position-absolute top-0">
+            <a class="navbar-brand fw-bold fs-4 text-white font-sora" href="index.html" style="letter-spacing: 1px;">SQUARE ENIX</a>
+        </header>
+
+        <main class="flex-grow-1 d-flex align-items-center justify-content-center p-3">
+            <div class="glass-card p-4 rounded-lg w-100" style="max-width: 390px; background: rgba(19, 19, 19, 0.75); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.06);">
+                
+                <div class="text-center mb-4">
+                    <h3 class="font-sora text-white mb-1 fw-bold" style="font-size: 22px;">Daftar ke Members</h3>
+                    <p class="body-md text-on-surface-variant" style="font-size: 14px;">Bergabunglah untuk membuka pengalaman epik.</p>
+                </div>
+
+                <form>
+                    <div class="mb-3 position-relative">
+                        <label class="label-caps text-on-surface d-block mb-1" style="font-size: 11px;">EMAIL LENGKAP</label>
+                        <div class="input-icon-wrapper">
+                            <i class="bi bi-envelope text-outline position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                            <input type="email" class="form-control crystal-input py-2 ps-5" placeholder="hero@midgar.com" required>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6 position-relative">
+                            <label class="label-caps text-on-surface d-block mb-1" style="font-size: 11px;">KATA SANDI</label>
+                            <div class="input-icon-wrapper">
+                                <i class="bi bi-lock text-outline position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                                <input type="password" class="form-control crystal-input py-2 ps-5" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <label class="label-caps text-on-surface d-block mb-1" style="font-size: 11px;">KONFIRMASI</label>
+                            <div class="input-icon-wrapper">
+                                <i class="bi bi-arrow-repeat text-outline position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                                <input type="password" class="form-control crystal-input py-2 ps-5" placeholder="••••••••" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-4">
+                        <div class="col-6 position-relative">
+                            <label class="label-caps text-on-surface d-block mb-1" style="font-size: 11px;">NEGARA</label>
+                            <div class="input-icon-wrapper">
+                                <i class="bi bi-globe text-outline position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                                <select class="form-select crystal-input py-2 ps-5" style="font-size: 12px;" required>
+                                    <option value="" disabled selected hidden>Pilih</option>
+                                    <option value="ID">Indonesia</option>
+                                    <option value="JP">Japan</option>
+                                    <option value="US">United States</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-6 position-relative">
+                            <label class="label-caps text-on-surface d-block mb-1" style="font-size: 11px;">TGL LAHIR</label>
+                            <div class="input-icon-wrapper">
+                                <i class="bi bi-calendar3 text-outline position-absolute top-50 start-0 translate-middle-y ms-3"></i>
+                                <input type="date" class="form-control crystal-input py-2 ps-5" style="font-size: 12px;" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-solid-primary w-100 py-2.5 mb-3 font-sora label-caps rounded-sm" style="font-size: 13px;">
+                        SELANJUTNYA
+                    </button>
+                </form>
+
+                <div class="text-center pt-2 border-top border-outline-variant">
+                    <p class="body-md text-on-surface-variant mb-0" style="font-size: 13px;">
+                        Sudah memiliki akun? <a href="login.html" class="text-white text-decoration-none fw-bold font-sora link-hover">Masuk di sini</a>
+                    </p>
+                </div>
+
+            </div>
+        </main>
+
+        <footer class="p-4 d-flex flex-column flex-md-row justify-content-between align-items-center w-100 position-absolute bottom-0">
+            <p class="text-on-surface-variant mb-3 mb-md-0" style="font-size: 11px;">© SQUARE ENIX CO., LTD. ALL RIGHTS RESERVED.</p>
+            <div class="d-flex gap-4">
+                <a href="about.html" class="text-on-surface-variant text-decoration-none link-hover" style="font-size: 11px;">ABOUT US</a>
+                <a href="#" class="text-on-surface-variant text-decoration-none link-hover" style="font-size: 11px;">PRIVACY POLICY</a>
+                <a href="#" class="text-on-surface-variant text-decoration-none link-hover" style="font-size: 11px;">TERMS OF USE</a>
+            </div>
+        </footer>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>  
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,812 @@
+/** *
+ * 1.  Variables (Warna, Font, Spasi, dll)
+ * 2.  Global Reset & Utilities
+ * 3.  Typography
+ * 4.  UI Components (Buttons, Chips, Cards, Inputs)
+ * 5.  Navigation & Footer
+ * 6.  Page: Home (Hero, Franchise Cards)
+ * 7.  Page: Games
+ * 8.  Page: Media
+ * 9.  Page: News
+ * 10. Page: About Us
+ * 11. Page: Auth (Login & Signup)
+ * 12. Animations & Overrides
+ */
+
+/* =========================================
+   1. VARIABLES
+========================================= */
+:root {
+    /* Colors - Crystal Cinematic */
+    --surface: #131313;
+    --surface-container-lowest: #0e0e0e;
+    --surface-container-low: #1c1b1b;
+    --surface-container: #201f1f;
+    --surface-container-high: #2a2a2a;
+
+    --on-surface: #e5e2e1;
+    --on-surface-variant: #c1c7ce;
+
+    --outline: #8b9198;
+    --outline-variant: #41484d;
+
+    --primary: #e1f0ff;
+    --primary-container: #a5d8ff;
+    --on-primary-container: #285f80;
+
+    --secondary: #c6c6c6;
+
+    --background: #131313;
+    --on-background: #e5e2e1;
+
+    /* Typography Families */
+    --font-heading: 'Sora', sans-serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    /* Spacing */
+    --spacing-sm: 12px;
+    --spacing-md: 24px;
+    --spacing-lg: 48px;
+    --spacing-xl: 80px;
+    --margin-desktop: 64px;
+
+    /* Rounded Corners */
+    --rounded-sm: 0.125rem;
+    --rounded-md: 0.375rem;
+    --rounded-lg: 0.5rem;
+}
+
+/* =========================================
+   2. GLOBAL RESET & UTILITIES
+========================================= */
+body {
+    font-family: var(--font-body);
+    background-color: var(--background);
+    color: var(--on-background);
+    -webkit-font-smoothing: antialiased;
+}
+
+.bg-surface-container-lowest { background-color: var(--surface-container-lowest); }
+.text-on-surface-variant { color: var(--on-surface-variant) !important; }
+.border-outline-variant { border-color: var(--outline-variant) !important; }
+
+/* Custom Padding Utilities */
+.py-xl { padding: var(--spacing-xl) 0; }
+.py-lg { padding: var(--spacing-lg) 0; }
+.p-md  { padding: var(--spacing-md); }
+.mb-4\.5 { margin-bottom: 1.8rem !important; } /* Custom margin for signup form */
+
+/* Border Radius Utilities */
+.rounded-sm { border-radius: var(--rounded-sm) !important; }
+.rounded-md { border-radius: var(--rounded-md) !important; }
+.rounded-lg { border-radius: var(--rounded-lg) !important; }
+.inset-0 { top: 0; left: 0; right: 0; bottom: 0; }
+
+/* =========================================
+   3. TYPOGRAPHY
+========================================= */
+.font-sora { font-family: var(--font-heading); }
+
+.display-lg {
+    font-family: var(--font-heading);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+.display-lg-mobile { font-size: clamp(32px, 4vw, 48px); font-weight: 800; }
+
+.headline-md { font-family: var(--font-heading); font-size: 32px; font-weight: 700; line-height: 1.3; }
+.headline-sm { font-family: var(--font-heading); font-size: 24px; font-weight: 600; line-height: 1.4; }
+
+.body-lg { font-size: 18px; line-height: 1.6; }
+.body-md { font-size: 16px; line-height: 1.6; }
+
+.label-caps {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+/* Gradient Text (About Page) */
+.text-gradient-primary {
+    background: linear-gradient(90deg, #ffffff 0%, #67e6d9 100%); /* #67e6d9 is tertiary-container */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* =========================================
+   4. UI COMPONENTS
+========================================= */
+
+/* --- Buttons (Glassmorphism) --- */
+.btn-glass-primary,
+.btn-glass-secondary,
+.btn-glass-outline {
+    font-family: var(--font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--rounded-md);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.btn-glass-primary {
+    background: rgba(165, 216, 255, 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(165, 216, 255, 0.3);
+    color: var(--primary);
+}
+.btn-glass-primary:hover {
+    background: rgba(165, 216, 255, 0.25);
+    border-color: var(--primary-container);
+    box-shadow: 0 0 20px rgba(165, 216, 255, 0.2);
+    color: #fff;
+}
+
+.btn-glass-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--on-surface);
+}
+.btn-glass-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.3);
+    color: #fff;
+}
+
+.btn-glass-outline {
+    background: transparent;
+    border: 1px solid var(--outline-variant);
+    color: var(--on-surface);
+    font-size: 12px;
+}
+.btn-glass-outline:hover {
+    border-color: var(--primary-container);
+    color: var(--primary-container);
+}
+
+/* --- Buttons (Solid & Filter) --- */
+.btn-solid-primary {
+    background-color: var(--primary-container);
+    color: var(--on-primary-container);
+    border: none;
+    transition: all 0.3s ease;
+}
+.btn-solid-primary:hover {
+    background-color: var(--primary);
+    color: var(--on-primary-fixed); /* Fallback to a dark color if not defined */
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(165, 216, 255, 0.4);
+}
+
+.btn-filter, .btn-filter-outline {
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border-radius: 50px;
+}
+.btn-filter {
+    color: var(--on-surface-variant);
+    background-color: var(--surface-container-high);
+    border: 1px solid transparent;
+    padding: 6px 16px;
+}
+.btn-filter:hover, .btn-filter.active {
+    background-color: var(--surface-variant);
+    color: white;
+}
+.btn-filter.active { border-color: var(--outline-variant); }
+
+.btn-filter-outline {
+    color: var(--on-surface-variant);
+    background-color: transparent;
+    border: 1px solid var(--outline-variant);
+    padding: 8px 24px;
+}
+.btn-filter-outline:hover, .btn-filter-outline.active {
+    border-color: var(--on-surface);
+    color: white;
+}
+
+/* --- Chips & Badges --- */
+.chip-crystal {
+    background-color: rgba(165, 216, 255, 0.15);
+    color: var(--primary-container);
+    display: inline-block;
+}
+.chip-outline {
+    border: 1px solid var(--outline-variant);
+    color: var(--on-surface-variant);
+    background: transparent;
+}
+.platform-tag {
+    font-family: var(--font-heading);
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--on-surface);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(4px);
+    padding: 2px 6px;
+    border-radius: 2px;
+    letter-spacing: 0.5px;
+}
+.bg-danger { background-color: #b31b1b !important; }
+.bg-tertiary-container { background-color: #67e6d9 !important; }
+.text-primary-container { color: var(--primary-container) !important; }
+
+/* --- Glass Cards --- */
+.glass-card {
+    background: linear-gradient(135deg, var(--surface-container-high) 0%, var(--surface-container-low) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+.glass-card:hover {
+    border-color: rgba(165, 216, 255, 0.3);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   5. NAVIGATION & FOOTER
+========================================= */
+.crystal-nav {
+    background: rgba(19, 19, 19, 0.4);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s ease;
+}
+
+.nav-link {
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--on-surface-variant) !important;
+    transition: color 0.3s;
+}
+.nav-link:hover, .nav-link.active { color: var(--primary) !important; }
+
+.link-hover { transition: color 0.2s; }
+.link-hover:hover { color: var(--primary) !important; }
+
+.footer-links a {
+    color: var(--on-surface-variant);
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+.footer-links a:hover { color: var(--primary-container); }
+
+/* =========================================
+   6. PAGE: HOME
+========================================= */
+.hero-section {
+    height: 100vh;
+    background-image: url('https://fyre.cdn.sewest.net/ffvii-hub/62fe3c1030e03bc6fe311786/rebirth-gametile-mobile-72493866773411861.jpg');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(19, 19, 19, 0.3) 0%, var(--background) 100%);
+    z-index: 0;
+}
+
+.franchise-card {
+    height: 380px;
+    width: 100%;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--surface-container-lowest);
+}
+.franchise-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    transition: transform 0.6s ease;
+}
+.franchise-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(165, 216, 255, 0.4);
+    box-shadow: 0 10px 40px rgba(165, 216, 255, 0.1);
+}
+.franchise-card:hover img { transform: scale(1.05); }
+
+/* =========================================
+   7. PAGE: GAMES
+========================================= */
+.vignette-heavy {
+    filter: brightness(0.5) contrast(1.1);
+    -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+    mask-image: radial-gradient(circle, rgba(0, 0, 0, 1) 40%, rgba(0, 0, 0, 0) 100%);
+}
+
+.game-poster-card {
+    aspect-ratio: 3/4;
+    background-color: var(--surface-container-lowest);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    cursor: pointer;
+    transition: all 0.4s ease;
+}
+.game-poster-card img { transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.game-poster-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary-container);
+    box-shadow: 0 10px 30px rgba(165, 216, 255, 0.1);
+}
+.game-poster-card:hover img { transform: scale(1.05); }
+
+.poster-overlay {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 40%, transparent 100%);
+    height: 60%;
+}
+
+/* Fix Dropdown Filter */
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23a0a0a0' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M2 5l6 6 6-6'/%3e%3c/svg%3e");
+    background-color: var(--surface-container) !important;
+    color: var(--on-surface) !important;
+    border: 1px solid var(--outline-variant) !important;
+}
+.form-select:focus { background-color: var(--surface-container-high) !important; color: white; }
+.form-select option { background-color: var(--surface-container-high); color: white; }
+
+/* =========================================
+   8. PAGE: MEDIA
+========================================= */
+.video-card {
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: var(--surface-container-lowest);
+    cursor: pointer;
+    transition: border-color 0.4s ease, transform 0.4s ease;
+}
+.video-card:hover {
+    border-color: rgba(165, 216, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+.video-card .feature-img { transition: transform 0.8s ease; }
+.video-card:hover .feature-img { transform: scale(1.05); }
+
+.play-btn-glass {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.video-card:hover .play-btn-glass {
+    background: rgba(165, 216, 255, 0.2);
+    border-color: var(--primary-container) !important;
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 20px rgba(165, 216, 255, 0.3);
+}
+
+.bg-gradient-to-t { background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 60%, transparent 100%); }
+
+.concept-art-card {
+    aspect-ratio: 3/4;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: pointer;
+    background-color: var(--surface-container-lowest);
+}
+.concept-art-card img { transition: transform 0.6s ease; }
+.concept-art-card:hover img { transform: scale(1.08); }
+
+.art-overlay {
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
+    transition: opacity 0.3s ease;
+}
+.concept-art-card:hover .art-overlay { opacity: 1 !important; }
+
+/* Wallpaper Gallery */
+.wallpaper-card {
+    aspect-ratio: 16/9;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: #050505;
+    overflow: hidden;
+    position: relative;
+    border-radius: var(--rounded-md);
+}
+.wallpaper-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center center;
+    transition: transform 0.6s ease;
+}
+.wallpaper-card:hover img { transform: scale(1.05); }
+.wallpaper-card:hover .art-overlay { opacity: 1 !important; }
+
+/* =========================================
+   9. PAGE: NEWS
+========================================= */
+.search-filter-bar { border: 1px solid rgba(255, 255, 255, 0.05); }
+.search-input-wrapper input:focus { outline: none; box-shadow: none; color: white; }
+.search-input-wrapper input::placeholder { color: var(--outline); }
+
+.featured-card {
+    min-height: 500px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+.feature-img {
+    filter: brightness(0.7);
+    transition: transform 0.5s ease;
+}
+.featured-card:hover .feature-img { transform: scale(1.03); }
+
+.feature-content-glass {
+    background: rgba(20, 20, 20, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: all 0.3s ease;
+}
+.featured-card:hover .feature-content-glass { border-color: rgba(255, 255, 255, 0.15); }
+
+/* =========================================
+   10. PAGE: ABOUT US
+========================================= */
+.about-bg {
+    background-color: var(--background) !important;
+    background-image: radial-gradient(circle at 50% 0%, rgba(103, 230, 217, 0.08) 0%, transparent 60%);
+    background-repeat: no-repeat;
+}
+.border-accent { border-left: 4px solid #67e6d9 !important; }
+.pillar-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--rounded-sm);
+    background: rgba(103, 230, 217, 0.1);
+    border: 1px solid rgba(103, 230, 217, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   11. PAGE: AUTH (LOGIN & SIGNUP)
+========================================= */
+.login-bg {
+    background-image: url('assets/wp2765867.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4) contrast(1.1);
+}
+
+.crystal-input {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--outline-variant) !important;
+    color: white !important;
+    font-family: var(--font-body);
+    padding: 12px 16px;
+    border-radius: var(--rounded-sm);
+    transition: all 0.3s ease;
+}
+.crystal-input::placeholder { color: var(--outline); font-size: 14px; }
+.crystal-input:focus {
+    background-color: rgba(255, 255, 255, 0.1) !important;
+    border-color: var(--primary-container) !important;
+    box-shadow: 0 0 10px rgba(165, 216, 255, 0.2) !important;
+}
+
+/* Fix icon placement inside input for Signup */
+.input-icon-wrapper { position: relative; }
+.input-icon-wrapper i {
+    z-index: 4;
+    pointer-events: none;
+    font-size: 14px;
+    color: var(--outline);
+}
+
+/* Fix browser default styling for calendar icon */
+::-webkit-calendar-picker-indicator {
+    filter: invert(1);
+    opacity: 0.5;
+    cursor: pointer;
+}
+
+/* Prevent scrolling on Auth pages for desktop view */
+@media (min-width: 768px) {
+    body.overflow-hidden { overflow: hidden; }
+}
+
+/* =========================================
+   12. SUPPORT PAGE: SEARCH BAR
+========================================= */
+.support-search {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid var(--outline-variant) !important;
+    color: white !important;
+    font-family: var(--font-body);
+    transition: all 0.3s ease;
+}
+.support-search::placeholder { color: var(--outline); }
+.support-search:focus {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border-color: var(--primary-container) !important;
+    box-shadow: 0 0 10px rgba(165, 216, 255, 0.15) !important;
+}
+
+.support-cat-card { transition: all 0.3s ease; }
+.support-cat-card:hover {
+    border-color: rgba(165, 216, 255, 0.3) !important;
+    transform: translateY(-4px);
+}
+.cat-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--rounded-sm);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.article-list-item {
+    background: transparent !important;
+    color: var(--on-surface) !important;
+    transition: background 0.2s, padding-left 0.2s;
+}
+.article-list-item:hover {
+    background: rgba(255, 255, 255, 0.04) !important;
+    padding-left: 1.25rem !important;
+}
+
+/* =========================================
+   13. ANIMATIONS & OVERRIDES
+========================================= */
+@keyframes fadeInLoad {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   14. RESPONSIVE — TABLET (max 992px)
+========================================= */
+@media (max-width: 992px) {
+    :root {
+        --spacing-xl: 60px;
+        --spacing-lg: 36px;
+    }
+
+    /* Navbar mobile collapse: stacking */
+    .navbar-collapse .navbar-nav {
+        padding: 16px 0;
+        gap: 0 !important;
+    }
+    .navbar-collapse .nav-item {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .navbar-collapse .nav-link {
+        padding: 12px 4px !important;
+    }
+    /* Show Join Members button inside mobile menu */
+    .navbar-collapse .btn-join-mobile {
+        display: block !important;
+        margin: 12px 4px 4px;
+    }
+
+    /* Games page: showcase banner */
+    .showcase-banner {
+        min-height: 400px !important;
+    }
+
+    /* Media page: main video */
+    .video-card[style*="min-height: 524px"] {
+        min-height: 380px !important;
+    }
+
+    /* News featured card */
+    .featured-card {
+        min-height: 380px !important;
+    }
+
+    /* About page: large heading */
+    .about-bg h1[style] {
+        font-size: clamp(36px, 5vw, 64px) !important;
+    }
+}
+
+/* =========================================
+   15. RESPONSIVE — MOBILE (max 768px)
+========================================= */
+@media (max-width: 768px) {
+    :root {
+        --spacing-xl: 48px;
+        --spacing-lg: 28px;
+        --spacing-md: 16px;
+        --margin-desktop: 32px;
+    }
+
+    /* Typography scaling */
+    .headline-md { font-size: 24px; }
+    .headline-sm { font-size: 20px; }
+    .body-lg     { font-size: 16px; }
+
+    /* Hero section */
+    .hero-section {
+        background-position: 65% center;
+    }
+
+    /* Hero buttons: stack vertically on very small screens */
+    .hero-section .d-flex.gap-4 {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px !important;
+    }
+    .hero-section .btn-glass-primary,
+    .hero-section .btn-glass-secondary {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+    /* Franchise cards: shorter on mobile */
+    .franchise-card {
+        height: 220px;
+    }
+
+    /* Index: hero margin */
+    .hero-section .container[style] {
+        margin-top: 0 !important;
+    }
+
+    /* Games page: showcase banner stacks */
+    .showcase-banner {
+        min-height: unset !important;
+        padding: 32px 0 !important;
+    }
+
+    /* Games filter bar: allow scrolling */
+    .bg-surface-container-low.d-flex {
+        flex-direction: column;
+        align-items: flex-start !important;
+    }
+    .d-flex.align-items-center.gap-3.flex-wrap {
+        flex-wrap: wrap !important;
+    }
+
+    /* Media page: video side cards become full width */
+    .col-lg-4 .video-card {
+        height: 200px !important;
+    }
+
+    /* News featured card */
+    .featured-card {
+        min-height: 300px !important;
+    }
+    .feature-content-glass {
+        padding: 16px !important;
+    }
+
+    /* About page */
+    .about-bg main {
+        padding-top: 120px !important;
+    }
+
+    /* Support page */
+    support.html main,
+    .support-search {
+        width: 100%;
+    }
+
+    /* Auth pages: allow scroll on mobile */
+    body.overflow-hidden {
+        overflow: auto !important;
+    }
+
+    /* Login/signup: remove vh-100 constraint effectively on tiny screens */
+    .login-signup-wrap {
+        min-height: 100dvh;
+        height: auto;
+    }
+}
+
+/* =========================================
+   16. RESPONSIVE — SMALL MOBILE (max 576px)
+========================================= */
+@media (max-width: 576px) {
+    :root {
+        --spacing-xl: 36px;
+        --spacing-lg: 24px;
+    }
+
+    /* Navbar brand font size */
+    .navbar-brand { font-size: 1.1rem !important; }
+
+    /* Typography */
+    .display-lg {
+        font-size: clamp(28px, 8vw, 48px);
+    }
+    .headline-md { font-size: 20px; }
+    .headline-sm { font-size: 18px; }
+
+    /* Franchise cards: 2-per-row, smaller height */
+    .franchise-card { height: 180px; }
+    .franchise-card .card-overlay { padding: 12px !important; }
+    .franchise-card .card-overlay h5 { font-size: 14px; }
+
+    /* Home: "Berita & Pembaruan" header */
+    .d-flex.justify-content-between.align-items-center.mb-4 {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 8px;
+    }
+
+    /* Games: filter pills wrap neatly */
+    .filter-pills { justify-content: flex-start !important; }
+    .btn-filter, .btn-filter-outline { font-size: 12px; padding: 5px 12px; }
+
+    /* Games: genre dropdown full-width */
+    #genreFilter { width: 100% !important; }
+
+    /* Games: showcase banner */
+    .showcase-banner { padding: 24px 0 !important; }
+
+    /* Media page */
+    .col-lg-8 .video-card { min-height: 240px !important; }
+    .col-lg-4 .video-card { height: 180px !important; }
+    .play-btn-glass { width: 48px !important; height: 48px !important; }
+
+    /* News: featured article */
+    .featured-card { min-height: 250px !important; }
+    .feature-content-glass h3 { font-size: 18px; }
+    .feature-content-glass p { display: none; } /* Hide description on very small */
+
+    /* News: "BACA ARTIKEL" link */
+    .featured-card .d-flex.align-items-center.justify-content-between {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 8px;
+    }
+
+    /* Support: search bar */
+    .support-search { font-size: 14px; }
+
+    /* About: heading */
+    .about-bg h1[style] {
+        font-size: clamp(30px, 7vw, 48px) !important;
+        letter-spacing: -1px !important;
+    }
+    /* About: pillar cards — remove large padding */
+    .glass-card.p-5 { padding: 24px !important; }
+
+    /* Auth: footer links wrap */
+    .login-signup-wrap footer.d-flex { flex-direction: column; gap: 12px; text-align: center; }
+
+    /* Reduce py-xl and py-lg on tiny screens */
+    .py-xl { padding: 36px 0; }
+    .py-lg { padding: 24px 0; }
+
+    /* Footer: stack cleanly */
+    footer .row { text-align: center; }
+    footer .col-md-3 { text-align: center !important; }
+}

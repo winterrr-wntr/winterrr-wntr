@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media & Galeri - Square Enix</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-surface text-white">
+
+    <nav class="navbar navbar-expand-lg fixed-top px-4 py-3 crystal-nav">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-4 text-white" href="index.html">SQUARE ENIX</a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <i class="bi bi-list text-white fs-2"></i>
+            </button>
+            <div class="collapse navbar-collapse justify-content-center" id="navbarNav">
+                <ul class="navbar-nav gap-4">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="games.html">Games</a></li>
+                    <li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+                    <li class="nav-item"><a class="nav-link active text-primary" href="media.html" style="border-bottom: 2px solid var(--primary);">Media</a></li>
+                    <li class="nav-item"><a class="nav-link" href="support.html">Support</a></li>
+                </ul>
+                <div class="d-lg-none mt-2 px-2 pb-2">
+                    <a href="login.html" class="btn btn-glass-outline rounded-md px-4 py-2 w-100 text-center">Join Members</a>
+                </div>
+            </div>
+            <div class="d-none d-lg-block">
+                <a href="login.html" class="btn btn-glass-outline rounded-md px-4 py-2">Join Members</a>
+            </div>
+        </div>
+    </nav>
+
+    <main style="padding-top: 120px; padding-bottom: var(--spacing-xl);">
+        <section class="container text-center mb-5">
+            <h1 class="display-lg text-white mb-3 mt-2">Media & Galeri</h1>
+            <p class="body-md text-on-surface-variant mx-auto mb-5" style="max-width: 650px;">
+                Jelajahi dunia magis melalui tangkapan layar, trailer sinematik berkualitas tinggi, dan wallpaper resmi.
+            </p>
+            
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+                <button class="btn btn-filter-outline active px-4" data-filter="all">Semua</button>
+                <button class="btn btn-filter-outline px-4" data-filter="video">Video</button>
+                <button class="btn btn-filter-outline px-4" data-filter="wallpaper">Wallpaper</button>
+            </div>
+        </section>
+
+        <section class="container mb-5 pb-4" id="video-section">
+            <h4 class="headline-sm text-white mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-play-circle text-on-surface-variant fs-5"></i> Cinematic Trailers
+            </h4>
+            <div class="row g-4">
+                
+                <div class="col-lg-8">
+                    <div class="video-card rounded-lg position-relative overflow-hidden w-100 h-100 d-flex" style="min-height: 524px;">
+                        <img src="https://gh.cdn.sewest.net/assets/ident/news/8db13e08/FFXV_TGS_Screenshot_(29)-zz3tnryyk.jpg?quality=65&width=100%25&height=100%25" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover feature-img z-0" style="object-position: center center;" alt="Video Utama">
+                        
+                        <div class="position-absolute bottom-0 start-0 w-100 p-4 p-md-5 z-2 bg-gradient-to-t">
+                            <span class="chip-crystal label-caps rounded-sm px-2 py-1 mb-3">Trailer Baru</span>
+                            <h3 class="font-sora text-white mb-2">Final Fantasy: The Crystal Dawn</h3>
+                            <p class="body-md text-on-surface-variant mb-0">Tonton trailer peluncuran resmi yang menakjubkan.</p>
+                        </div>
+                        <button class="play-btn-glass position-absolute top-50 start-50 translate-middle z-2 border-0">
+                            <i class="bi bi-play-fill text-white fs-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 d-flex flex-column gap-4">
+                    
+                    <div class="video-card rounded-lg position-relative overflow-hidden w-100" style="height: 250px;">
+                        <img src="https://gh.cdn.sewest.net/assets/ident/news/8db13e08/FFXVI_MediaKit_11-4wdqaj7q2.jpg?quality=65&width=100%25&height=100%25" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover feature-img z-0" style="object-position: center center;" alt="Gameplay Reveal">
+                        
+                        <div class="position-absolute bottom-0 start-0 w-100 p-3 z-2 bg-gradient-to-t">
+                            <h6 class="font-sora text-white mb-0">Gameplay Reveal 4K</h6>
+                        </div>
+                        <button class="play-btn-glass position-absolute top-50 start-50 translate-middle z-2 border-0" style="width: 50px; height: 50px;">
+                            <i class="bi bi-play-fill text-white fs-4"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="video-card rounded-lg position-relative overflow-hidden w-100" style="height: 250px;">
+                        <img src="https://gh.cdn.sewest.net/assets/ident/news/8db13e08/Cloud_bmp_jpgcopy-j3e1ta2sz.jpg?quality=65&width=100%25&height=100%25" class="position-absolute top-0 start-0 w-100 h-100 object-fit-cover feature-img z-0" style="object-position: center center;" alt="Teaser Cerita">
+                        
+                        <div class="position-absolute bottom-0 start-0 w-100 p-3 z-2 bg-gradient-to-t">
+                            <h6 class="font-sora text-white mb-0">Teaser: Kebangkitan Eikon</h6>
+                        </div>
+                        <button class="play-btn-glass position-absolute top-50 start-50 translate-middle z-2 border-0" style="width: 50px; height: 50px;">
+                            <i class="bi bi-play-fill text-white fs-4"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="wallpaper-section">
+            <h4 class="headline-sm text-white mb-4 d-flex align-items-center gap-2">
+                <i class="bi bi-display text-on-surface-variant fs-5"></i> Galeri Wallpaper
+            </h4>
+            <div class="row row-cols-1 row-cols-md-2 g-4 mb-5">
+                <div class="col">
+                    <div class="wallpaper-card">
+                        <img src="assets/wp12875655.jpg">
+                        <div class="art-overlay position-absolute inset-0 d-flex align-items-center justify-content-center opacity-0">
+                            <button class="btn btn-solid-primary label-caps px-4 py-2"><i class="bi bi-download me-2"></i>Download 4K</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="wallpaper-card">
+                        <img src="assets/11-min.jpg" class="w-100 h-100 object-fit-cover">
+                        <div class="art-overlay position-absolute inset-0 d-flex align-items-center justify-content-center opacity-0">
+                            <button class="btn btn-solid-primary label-caps px-4 py-2"><i class="bi bi-download me-2"></i>Download 4K</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="wallpaper-card">
+                        <img src="assets/NIER_REPLICANTV1P2_PV_NorthernPlains-ums677rim.jpg" class="w-100 h-100 object-fit-cover">
+                        <div class="art-overlay position-absolute inset-0 d-flex align-items-center justify-content-center opacity-0">
+                            <button class="btn btn-solid-primary label-caps px-4 py-2"><i class="bi bi-download me-2"></i>Download 4K</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+                    <div class="wallpaper-card">
+                        <img src="assets/ffviir-zoom-tifa.jpg" class="w-100 h-100 object-fit-cover">
+                        <div class="art-overlay position-absolute inset-0 d-flex align-items-center justify-content-center opacity-0">
+                            <button class="btn btn-solid-primary label-caps px-4 py-2"><i class="bi bi-download me-2"></i>Download 4K</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="container text-center mt-5">
+            <button class="btn btn-glass-outline px-5 py-3 rounded-sm font-sora">Muat Lebih Banyak</button>
+        </div>
+
+    </main>
+
+    <footer class="py-lg border-top border-outline-variant bg-surface-container-lowest">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 mb-4 mb-md-0">
+                    <h5 class="font-sora text-white mb-0" style="letter-spacing: 1px;">SQUARE<br>ENIX</h5>
+                </div>
+                <div class="col-md-7 text-center text-md-start mb-4 mb-md-0">
+                    <ul class="list-inline mb-0 footer-links d-flex flex-wrap justify-content-center justify-content-md-start gap-4">
+                        <li class="list-inline-item m-0"><a href="about.html">About Us</a></li>
+                        <li class="list-inline-item m-0"><a href="#">Privacy Policy</a></li>
+                        <li class="list-inline-item m-0"><a href="#">Terms of Use</a></li>
+                        <li class="list-inline-item m-0"><a href="#">Corporate Information</a></li>
+                        <li class="list-inline-item m-0"><a href="support.html">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 text-center text-md-end">
+                    <p class="text-on-surface-variant body-md mb-0" style="font-size: 14px;">© SQUARE ENIX CO., LTD. All Rights<br>Reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
